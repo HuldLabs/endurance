@@ -26,7 +26,7 @@ Fixe pela versão cheia e, de preferência, por digest (`base@sha256:…`). Usu�
 | `claude` | `2.1.278` | Claude Code CLI nativo (sem Node), sha256 fixado por arquitetura |
 | `ca-certificates curl gnupg jq xz-utils unzip openssh-client less procps tini locales tzdata` | apt da trixie, sem pin | utilitarios de trabalho e transporte; tini e' o PID 1 |
 | `locale e fuso` | `pt_BR.UTF-8`, `America/Sao_Paulo` | configuracao da base: LANG e TZ, sem LC_ALL (projeto sobrescreve LANG/LC_* por containerEnv) |
-| `endurance-init` | script da imagem | configura a arvore montada (safe.directory, hooksPath, filemode, hooks +x) |
+| `endurance-init` | script da imagem | casa o grupo do socket Docker montado; configura a arvore montada (safe.directory, hooksPath, filemode, hooks +x) |
 | `endurance-bg` | script da imagem | tarefa longa dentro do container (setsid com nome, log e pidfile; ADR-0001) |
 
 ## Features — `ghcr.io/huldlabs/endurance/<id>:<major>`
@@ -47,7 +47,7 @@ O projeto liga no `devcontainer.json`; as versões das ferramentas são as optio
 | [`opencode`](#opencode) | 1.0.0 | `ghcr.io/huldlabs/endurance/opencode:1` | opencode |
 | [`opentofu`](#opentofu) | 1.0.0 | `ghcr.io/huldlabs/endurance/opentofu:1` | OpenTofu |
 | [`php`](#php) | 1.0.0 | `ghcr.io/huldlabs/endurance/php:1` | PHP + composer + wp-cli |
-| [`playwright`](#playwright) | 1.3.0 | `ghcr.io/huldlabs/endurance/playwright:1` | Playwright |
+| [`playwright`](#playwright) | 1.3.1 | `ghcr.io/huldlabs/endurance/playwright:1` | Playwright |
 | [`postgres-client`](#postgres-client) | 1.0.0 | `ghcr.io/huldlabs/endurance/postgres-client:1` | PostgreSQL client |
 | [`pulumi`](#pulumi) | 1.0.0 | `ghcr.io/huldlabs/endurance/pulumi:1` | Pulumi CLI |
 | [`pwsh`](#pwsh) | 1.0.0 | `ghcr.io/huldlabs/endurance/pwsh:1` | PowerShell |
@@ -234,7 +234,7 @@ Sem options.
 
 ### playwright
 
-**Playwright** — versão 1.3.0. Bibliotecas de sistema do browser (por `install-deps` da versao pedida) e o browser instalado nas pastas de cache do container. Exige a feature node-bun para ter Node/npx.
+**Playwright** — versão 1.3.1. Bibliotecas de sistema do browser (por `install-deps` da versao pedida) e o browser instalado nas pastas de cache do container. Exige a feature node-bun para ter Node/npx.
 
 ```jsonc
 "features": { "ghcr.io/huldlabs/endurance/playwright:1": {} }

@@ -207,13 +207,47 @@ RUN install -d -o dev -g dev -m 700 /home/dev/.ssh \
 # a arvore que o projeto montar (por default /workspace).
 # O script entra por `COPY <<EOF` (heredoc do BuildKit), que GRAVA o arquivo. `RUN <<EOF sh`
 # EXECUTA o conteudo no build — o arquivo nunca existia e o build quebrava no chmod.
-# catalogo: endurance-init | configura a arvore montada (safe.directory, hooksPath, filemode, hooks +x) | script da imagem
+# catalogo: endurance-init | casa o grupo do socket Docker montado; configura a arvore montada (safe.directory, hooksPath, filemode, hooks +x) | script da imagem
 COPY --chmod=0755 <<'INIT' /usr/local/bin/endurance-init
 #!/usr/bin/env bash
 # Chamado no post-create do projeto (ou na mao). Idempotente.
 set -euo pipefail
 
 TREE="${1:-/workspace}"
+
+# Grupo do socket do Docker (portado do post-create do segtools). O gid do socket VARIA por
+# maquina e nao existe no container: sem casar o grupo, `docker`/`compose` dao "permission
+# denied" longe da causa. D10: socket off por padrao — so' age se o PROJETO montou o socket.
+# `usermod -aG` vale para a PROXIMA sessao; neste processo use `sg <grupo> -c '<cmd>'`.
+SOCK="${ENDURANCE_DOCKER_SOCK:-/var/run/docker.sock}"
+ME="$(id -un)"
+if [ ! -e "$SOCK" ]; then
+  echo "endurance-init: $SOCK nao montado (D10: socket off por padrao) — grupo do Docker nao se aplica."
+elif [ ! -S "$SOCK" ]; then
+  echo "endurance-init: ERRO: $SOCK existe mas nao e' socket (mount errado no devcontainer.json?)" >&2
+  exit 1
+else
+  SOCK_GID="$(stat -c %g "$SOCK")"
+  if [ "$SOCK_GID" = 0 ]; then
+    echo "endurance-init: ERRO: $SOCK pertence ao gid 0 (root); casar com o grupo root daria root ao $ME — dono do socket no host errado" >&2
+    exit 1
+  fi
+  GRP="$(getent group "$SOCK_GID" | cut -d: -f1 || true)"
+  if [ -z "$GRP" ]; then
+    GRP=endurance-docker
+    sudo -n /usr/sbin/groupadd -g "$SOCK_GID" "$GRP" \
+      || { echo "endurance-init: ERRO: groupadd -g $SOCK_GID $GRP falhou (sudoers da base ausente?)" >&2; exit 1; }
+  fi
+  if id -nG "$ME" | tr ' ' '\n' | grep -qx "$GRP"; then
+    echo "endurance-init: $ME ja' no grupo $GRP (gid $SOCK_GID do socket)"
+  else
+    sudo -n /usr/sbin/usermod -aG "$GRP" "$ME" \
+      || { echo "endurance-init: ERRO: usermod -aG $GRP $ME falhou (sudoers da base ausente?)" >&2; exit 1; }
+    id -nG "$ME" | tr ' ' '\n' | grep -qx "$GRP" \
+      || { echo "endurance-init: ERRO: $ME continua fora do grupo $GRP apos usermod" >&2; exit 1; }
+    echo "endurance-init: $ME adicionado ao grupo $GRP (gid $SOCK_GID) — vale na proxima sessao; agora: sg $GRP -c 'docker ...'"
+  fi
+fi
 
 if ! git -C "$TREE" rev-parse --git-dir >/dev/null 2>&1; then
   echo "endurance-init: $TREE nao e' uma arvore git — nada a configurar." >&2
