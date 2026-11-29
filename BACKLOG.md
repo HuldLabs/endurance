@@ -43,6 +43,8 @@
 | H1 | ssh-agent com a chave do bot vinda do cache do `tars secrets` | homelab | é do Tars: levar ao coord do Tars |
 | E2 | `git-cliff` | seo-brain | prioridade baixa |
 | E11 | CI de volta, base construída uma vez | — | CI proibido pelo dono |
+| K2 | **(bug)** `endurance-init` casa o grupo do socket Docker: a base preparava o sudoers (groupadd/usermod/chown) mas nada o usava, e o `dev` levava `permission denied` no `docker`/`compose`. Repro: devcontainer do Kerr na dev.6, socket gid 977 no host, inexistente no container, `dev` só no grupo 1000 (29/11). Lógica portada do `post-create.sh` do segtools; só age com o socket montado (D10); falha alto em não-socket e em gid 0; grupo vale na próxima sessão (`sg` na corrente) | Kerr (bug) | branch `w/docker-sock-gid`; `tools/endurance-init.test.sh` vermelho no `main`, verde na branch; vai no próximo rc |
+| K3 | **(bug, só registrado)** `gh` fixa a versão exata do apt (`gh=${VERSION}`), mas `cli.github.com/packages` só guarda a mais nova (2.106.0 em 29/11): a feature quebra a cada lançamento do gh. Repro: devcontainer do Kerr com `gh:1`, `apt-get install gh=2.103.3` e `gh=2.105.0` → versão não encontrada | Kerr (bug) | a decidir: binário do release do GitHub com sha256, ou versão mínima |
 
 ## Fila
 

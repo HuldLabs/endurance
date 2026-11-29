@@ -46,7 +46,10 @@ pelo bootstrap dos dotfiles em `~/.config/tars/automation/op-sa.token` (seção 
    - **Serviço** (Postgres, Ollama, toxiproxy…) vai no `compose` do projeto, nunca na imagem (R4).
    - **Não monte** volume próprio em `/home/dev/.config/tars/<repo>`: a feature `secrets` já guarda
      `~/.config/tars` inteiro; uma pasta que não existe na imagem nasce `root` e quebra o `age-keygen`.
-   - Socket do Docker só se o projeto precisa, por mount explícito e documentado (D10).
+   - Socket do Docker só se o projeto precisa, por mount explícito e documentado (D10). Com o socket montado, o
+     `postCreateCommand` chama `endurance-init`: ele casa o gid do socket com um grupo do `dev` (cria
+     `endurance-docker` se o gid não existir). O grupo vale nas sessões seguintes; no mesmo postCreate, use
+     `sg endurance-docker -c 'docker …'`.
 
 2. **`.ai/tars.toml`** do projeto (Tars **≥ dev.30**; a base já traz o binário):
 
