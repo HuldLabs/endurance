@@ -27,7 +27,7 @@ todas as options): [`docs/catalogo.md`](docs/catalogo.md), gerado por `tools/gen
 ```jsonc
 {
   "name": "meu-projeto",
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/node-bun:1": {},
     "ghcr.io/huldlabs/endurance/postgres-client:1": { "version": "18" },
@@ -57,7 +57,7 @@ Cada projeto do ecossistema declara a própria versão (`nodeVersion`, `pythonVe
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/python-uv:1": { "pythonVersion": "3.13" },
     "ghcr.io/huldlabs/endurance/postgres-client:1": { "version": "18" },
@@ -70,7 +70,7 @@ Cada projeto do ecossistema declara a própria versão (`nodeVersion`, `pythonVe
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/node-bun:1": {
       "nodeVersion": "22",
@@ -86,7 +86,7 @@ Pulumi da infra; `playwright` porque há e2e de browser):
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/python-uv:1": { "pythonVersion": "3.14" },
     "ghcr.io/huldlabs/endurance/node-bun:1": {
@@ -107,7 +107,7 @@ compose, front em Node com `package-lock.json`):
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/php:1": { "version": "8.3" },
     "ghcr.io/huldlabs/endurance/mysql-client:1": {},
@@ -123,7 +123,7 @@ compose, front em Node com `package-lock.json`):
 ```jsonc
 {
   // Base por DIGEST: copie o digest das notas da Release (seção "Base"); a tag é só legível.
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6@sha256:<digest das notas da Release>",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7@sha256:<digest das notas da Release>",
   "remoteUser": "dev",
   "features": {
     "ghcr.io/huldlabs/endurance/python-uv:1": { "pythonVersion": "3.13" },
@@ -238,7 +238,7 @@ montado. As features `secrets` e `signing` são finas e só ligam o `tars`:
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": { "ghcr.io/huldlabs/endurance/pwsh:1": {} }
 }
 ```
@@ -248,7 +248,7 @@ do terraform):
 
 ```jsonc
 {
-  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.6",
+  "image": "ghcr.io/huldlabs/endurance/base:0.0.1-dev.7",
   "features": {
     "ghcr.io/huldlabs/endurance/node-bun:1": { "nodeVersion": "26", "packageManager": "pnpm" },
     "ghcr.io/huldlabs/endurance/gh:1": {},

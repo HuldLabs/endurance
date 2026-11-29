@@ -4,6 +4,38 @@ Formato: o que mudou · por quê · arquivos impactados · o que o consumidor fa
 Desde a 0.0.1-dev.3 cada seção é `## <versão>` (só a versão no cabeçalho) com as 4 subseções `###` do Tars, e
 `- **Destaque.** …` em "O que mudou": é o que o `tars release-notes` lê para gerar as notas da Release.
 
+## 0.0.1-dev.7
+
+### O que mudou
+- **`endurance-init` casa o grupo do socket Docker.** Com `/var/run/docker.sock` montado, cria o grupo com o gid do
+  socket (`endurance-docker` se o gid não existe no container) e põe o usuário nele pelo sudoers restrito que a base
+  já trazia. Sem socket, só avisa (D10: socket off por padrão); falha alto em caminho que não é socket, em gid 0 e em
+  `sudo` que falha. Teste: `tools/endurance-init.test.sh` (seis casos na base).
+- **Feature `sqlite-client` 1.0.0.** Shell `sqlite3` da distro.
+- **Feature `diag` 1.0.0.** ss, strace, lsof, perf, iostat, zstd e hyperfine.
+- **`playwright` 1.3.0.** Browsers em `/opt/ms-playwright`, fora do bind que escondia o cache, com dono do usuário;
+  download que falha agora dá erro.
+
+### Por que
+Lote dos pedidos do Kerr e do seo-brain na fila da dev.7, validado em rc local no seo-brain (rc.4) e no homelab (rc.3), mais o
+bug do socket Docker achado no devcontainer do Kerr na dev.6.
+
+Bugs reportados que esta versão fecha:
+- Kerr (29/11): `dev` levava `permission denied` em `docker`/`compose`; o socket tinha gid 977, inexistente no
+  container, e nada usava o sudoers de `groupadd`/`usermod` (K2).
+- Kerr (02/11, validando o rc.1): browsers do `playwright` escondidos pelo bind do cache, e download falhando calado.
+
+### Arquivos impactados
+`images/base/Dockerfile`, `tools/endurance-init.test.sh`, `src/{sqlite-client,diag,playwright}/`, `docs/catalogo.md`, `README.md`,
+`BACKLOG.md`, `CHANGELOG.md`, `VERSION`.
+
+### O que o consumidor faz
+- Fixar a base pelo digest novo das notas da Release.
+- Quem usa Docker no container: montar `/var/run/docker.sock` e chamar `endurance-init` no postCreate (como já
+  manda o README). O grupo vale na **próxima sessão**; na sessão corrente use `sg <grupo> -c '<cmd>'`. Tirar do
+  post-create do projeto o `groupadd`/`usermod` próprio, se houver.
+- Opcional: `sqlite-client:1` e `diag:1`. `playwright:1` sobe sozinho para a 1.3.0 no próximo rebuild.
+
 ## 0.0.1-dev.6
 
 ### O que mudou
