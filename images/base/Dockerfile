@@ -36,7 +36,7 @@ ARG GIT_VERSION=1:2.47.3-0+deb13u1
 # catalogo: python3 | interpretador do SISTEMA (scripts de feature e `op`); runtime de projeto e' a feature python-uv
 ARG PYTHON_VERSION=3.13.5-1
 # catalogo: sudo | NOPASSWD restrito a groupadd/usermod/chown (gid do socket Docker em runtime)
-ARG SUDO_VERSION=1.9.16p2-3+deb13u2
+ARG SUDO_VERSION=1.9.16p2-3+deb13u5
 # catalogo: rg | ripgrep, busca de texto que todo agente usa (apt da trixie, versao exata)
 ARG RIPGREP_VERSION=14.1.1-1+b4
 # catalogo: sops | decifra o cache local de segredo com a chave age
