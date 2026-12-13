@@ -11,6 +11,12 @@ Desde a 0.0.1-dev.3 cada seção é `## <versão>` (só a versão no cabeçalho)
   ML-KEM-768 + X25519); o sops 3.9.4 não decifra esse destinatário, o 3.13.3 cifra e decifra.
 - **Tars 0.0.1-dev.32 na base** (era dev.30). A dev.31 trouxe `block-host-commit` amplo, commit-msg sem crash e
   `verify` com `known_hosts`; a dev.32 é a última Release. `.ai/` sincronizado com o mesmo lock.
+- **`python-uv` 1.3.1: o venv é conferido depois do volume montado** (PR #48). Novo `endurance-venv-check` no
+  `postStartCommand`: se o python do venv não é o `pythonVersion` (ou o symlink quebrou), refaz com `uv venv --clear` e
+  roda `uv sync --frozen` quando há `uv.lock`; falha alto se não conseguir. O teste do build rodava sobre o venv da
+  imagem, e um volume nomeado já existente monta por cima; trocar `pythonVersion` deixava o symlink quebrado
+  (consumidor de 20/11, 3.13 → 3.15.2).
+- **BACKLOG: avisos de consumidor M1 a M4** (PR #50).
 - **Primeira publicação do conteúdo da dev.7.** A tag `v0.0.1-dev.7` foi cortada em 29/11, mas a base e as features
   nunca chegaram ao GHCR nem à Release: a dev.8 publica tudo o que a seção 0.0.1-dev.7 abaixo descreve.
 
@@ -23,12 +29,14 @@ README (release com correção de segurança corta imagem nova).
 ### Arquivos impactados
 - `images/base/Dockerfile` (`SOPS_VERSION`, `AGE_VERSION`, `TARS_IMAGE`)
 - `.ai/` (sync do Tars dev.32), `docs/catalogo.md`, `VERSION`, `BACKLOG.md`
+- `src/python-uv/{install.sh,devcontainer-feature.json}`, `test/python-uv/{scenarios.json,venvstale.sh}`
 
 ### O que o consumidor faz
 - Trocar a base para `ghcr.io/huldlabs/endurance/base:0.0.1-dev.8@sha256:<digest das notas da Release>` e recriar o
   container. Quem estava na dev.6 recebe também o conteúdo da dev.7.
 - Nada muda nos segredos existentes: destinatário age clássico continua funcionando. Cifrar com destinatário pós-quântico
   é passo separado, por projeto.
+- Fixar `python-uv:1.3.1`; o check roda sozinho a cada start e não mexe num venv que já está certo.
 
 ## 0.0.1-dev.7
 
