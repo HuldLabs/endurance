@@ -1,0 +1,29 @@
+version: "3"
+
+# Endurance has no CI (forbidden by the owner): `task ship` runs locally, on the HOST (the base build needs BuildKit,
+# which the segtools-dev docker lacks), the same checks as .github/workflows/test.yml, and only then merges the PR.
+# It is the only merge path: the agents' guard (guard-merge.sh) blocks a bare `gh pr merge`.
+# Usage: task ship PR=<number>   (run with the PR branch checked out; HEAD must be the PR head)
+
+tasks:
+  ship:
+    desc: Run the test.yml checks on the PR head and merge it
+    requires:
+      vars: [PR]
+    cmds:
+      - |
+        set -euo pipefail
+        head=$(gh pr view {{.PR}} --json headRefOid -q .headRefOid)
+        here=$(git rev-parse HEAD)
+        [ "$head" = "$here" ] || { echo "ship: HEAD $here is not the PR head $head; check out the PR branch" >&2; exit 1; }
+        [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "ship: uncommitted changes" >&2; exit 1; }
+        bash tools/gen-catalogo.test.sh
+        bash tools/tars-atual.test.sh
+        bash tools/src-features.test.sh
+        bash tools/endurance-init.test.sh
+        bash tools/tars-atual.sh --strict
+        docker build -q -t endurance-base:local images/base >/dev/null
+        feats=$(gh pr diff {{.PR}} --name-only | sed -n 's#^\(src\|test\)/\([^/]*\)/.*#\2#p' | sort -u | tr '\n' ' ')
+        if [ -n "$feats" ]; then ENDURANCE_UNPUBLISHED=1 bash tools/test-features.sh $feats; fi
+        gh pr merge {{.PR}} --merge
+        echo "ship: PR {{.PR}} merged after the checks (features tested: ${feats:-none})"
