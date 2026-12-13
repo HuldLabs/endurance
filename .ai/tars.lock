@@ -1,82 +1,83 @@
 {
   "lockfileVersion": 1,
   "tars": {
-    "version": "0.0.1-dev.30",
+    "version": "0.0.1-dev.32",
     "commit": null,
-    "de": "0.0.1-dev.29"
+    "catalogo": "6aaf50afd5e5ec90",
+    "de": "0.0.1-dev.30"
   },
   "files": {
     "gates/commit-msg": {
       "area": "gates",
       "item": "commit-msg",
-      "sha256": "sha256-73ae434ee609a4212ca828d311583f14a41a18b957445b6454a4fac2a4a91823",
-      "origem": "sha256-73ae434ee609a4212ca828d311583f14a41a18b957445b6454a4fac2a4a91823"
+      "sha256": "sha256-50e7de5271baf2b795ab473a0f269f5a12483a162e37af2c75e28411f825d83e",
+      "origem": "sha256-50e7de5271baf2b795ab473a0f269f5a12483a162e37af2c75e28411f825d83e"
     },
     "gates/daneel-acoes": {
       "area": "gates",
       "item": "daneel-acoes",
-      "sha256": "sha256-ac15184b098cda0d79cb04f5048cf740a8abdb86a87049ef3ac2d4c094b3d812",
-      "origem": "sha256-ac15184b098cda0d79cb04f5048cf740a8abdb86a87049ef3ac2d4c094b3d812"
+      "sha256": "sha256-e9db606630c5814f4ca27753290645578c547138985ebd364f511bd018b45890",
+      "origem": "sha256-e9db606630c5814f4ca27753290645578c547138985ebd364f511bd018b45890"
     },
     "gates/fail-closed": {
       "area": "gates",
       "item": "fail-closed",
-      "sha256": "sha256-7f2fe73245a1fd582accb14165532ae21d5b5be23d168c2995fecdb62e0d3df2",
-      "origem": "sha256-7f2fe73245a1fd582accb14165532ae21d5b5be23d168c2995fecdb62e0d3df2"
+      "sha256": "sha256-5e78a168bfb8312f6623436c704e776d7fee889c5a9f2140250c0e50fe3c1f71",
+      "origem": "sha256-5e78a168bfb8312f6623436c704e776d7fee889c5a9f2140250c0e50fe3c1f71"
     },
     "gates/gitleaks": {
       "area": "gates",
       "item": "gitleaks",
-      "sha256": "sha256-31a6461ef1136cd6e494c914100e832099f0fca125482a4980fe07a4a6d57149",
-      "origem": "sha256-31a6461ef1136cd6e494c914100e832099f0fca125482a4980fe07a4a6d57149"
+      "sha256": "sha256-e82b7938573669b337c7be9b4fb3b56eec4b195a3e5e81dde97f2fc18114f09d",
+      "origem": "sha256-e82b7938573669b337c7be9b4fb3b56eec4b195a3e5e81dde97f2fc18114f09d"
     },
     "gates/healthcheck": {
       "area": "gates",
       "item": "healthcheck",
-      "sha256": "sha256-e5db38e0bf18994ef15240d8f63760ba17ef2b5571f753f1e7d5ee38aee3b87d",
-      "origem": "sha256-e5db38e0bf18994ef15240d8f63760ba17ef2b5571f753f1e7d5ee38aee3b87d"
+      "sha256": "sha256-cabf363e230376a6205e60673bd40bfe308ea224dcf8e567a2d4a62672615aa1",
+      "origem": "sha256-cabf363e230376a6205e60673bd40bfe308ea224dcf8e567a2d4a62672615aa1"
     },
     "gates/lib-baseline.mjs": {
       "area": "gates",
       "item": "lib-baseline.mjs",
-      "sha256": "c66f539a9ce644812672b2994ae2bee132007c76f658b88144f35e2cf2cc0b5c",
-      "origem": "c66f539a9ce644812672b2994ae2bee132007c76f658b88144f35e2cf2cc0b5c"
+      "sha256": "b88fb61227de392a799b152a692d7817f20dfb0c526a46b5a039af3c9cacef7f",
+      "origem": "b88fb61227de392a799b152a692d7817f20dfb0c526a46b5a039af3c9cacef7f"
     },
     "gates/lib-comando.mjs": {
       "area": "gates",
       "item": "lib-comando.mjs",
-      "sha256": "0b0742ddf813274af45a66f3a72be19af39bb051f03725402d1bc799bae4211e",
-      "origem": "0b0742ddf813274af45a66f3a72be19af39bb051f03725402d1bc799bae4211e"
+      "sha256": "553208d4a4f251c2437bb400916570afb76c1bb5525c7c3b96f190abf8f61097",
+      "origem": "553208d4a4f251c2437bb400916570afb76c1bb5525c7c3b96f190abf8f61097"
     },
     "gates/lib-staged.mjs": {
       "area": "gates",
       "item": "lib-staged.mjs",
-      "sha256": "1ddf6fa0685819570db47c228d4c1997909a10f3d6ee9b407f0a01c6b53e07f6",
-      "origem": "1ddf6fa0685819570db47c228d4c1997909a10f3d6ee9b407f0a01c6b53e07f6"
+      "sha256": "c998f7b4e936ef46b14cd2f050051559a6c2a0a4f9d8c2429ed128b5b7125b85",
+      "origem": "c998f7b4e936ef46b14cd2f050051559a6c2a0a4f9d8c2429ed128b5b7125b85"
     },
     "gates/lint-swallow": {
       "area": "gates",
       "item": "lint-swallow",
-      "sha256": "sha256-daa1596460fe7705bf50aa49dfdcbf6e23aa3fbea6b7ef351cee095d8ae231b2",
-      "origem": "sha256-daa1596460fe7705bf50aa49dfdcbf6e23aa3fbea6b7ef351cee095d8ae231b2"
+      "sha256": "sha256-d2323a700cd90cc729c2977dea166f88d623bfde569a11d210569cf0dce3171d",
+      "origem": "sha256-d2323a700cd90cc729c2977dea166f88d623bfde569a11d210569cf0dce3171d"
     },
     "gates/no-add-all": {
       "area": "gates",
       "item": "no-add-all",
-      "sha256": "sha256-b470befa9603aed8f96cf4e8b78be32064af7a491d6e7ec1dcc8067969e3965a",
-      "origem": "sha256-b470befa9603aed8f96cf4e8b78be32064af7a491d6e7ec1dcc8067969e3965a"
+      "sha256": "sha256-5d24b5a97640148a747cc7293ccfce68f3de34774f9a5e9822d9bfa1fb6b865d",
+      "origem": "sha256-5d24b5a97640148a747cc7293ccfce68f3de34774f9a5e9822d9bfa1fb6b865d"
     },
     "governance/git.md": {
       "area": "governance",
       "item": "git",
-      "sha256": "2bcde28e2175d246bb8faddd1505041e99450517dd058fa3184bdeaceba363b6",
-      "origem": "2bcde28e2175d246bb8faddd1505041e99450517dd058fa3184bdeaceba363b6"
+      "sha256": "10bbf47f75fccbebc74e95f6cddecbe540a4d6c4da840c58876849e89698d759",
+      "origem": "10bbf47f75fccbebc74e95f6cddecbe540a4d6c4da840c58876849e89698d759"
     },
     "governance/incidente-vira-prevencao.md": {
       "area": "governance",
       "item": "incidente-vira-prevencao",
-      "sha256": "6837187b3d4e80ffc6334e95d1429a54b65928776a1b9fdfa504e1b83d3fac28",
-      "origem": "6837187b3d4e80ffc6334e95d1429a54b65928776a1b9fdfa504e1b83d3fac28"
+      "sha256": "d726edce5be02276ccbc35fca8e78003e47859558388bc362dae5345dee3f4bb",
+      "origem": "d726edce5be02276ccbc35fca8e78003e47859558388bc362dae5345dee3f4bb"
     },
     "governance/licoes-plataforma.md": {
       "area": "governance",
@@ -87,8 +88,8 @@
     "governance/novo-repo.md": {
       "area": "governance",
       "item": "novo-repo",
-      "sha256": "cfa40489587f764fd3a0331c3f4f18a80a9c4e8f95084df7d8c45b2ff8fdc08e",
-      "origem": "cfa40489587f764fd3a0331c3f4f18a80a9c4e8f95084df7d8c45b2ff8fdc08e"
+      "sha256": "0b659d75703678ced4088ab30d92c494fbf2192264fe2bfac3338573437585cc",
+      "origem": "0b659d75703678ced4088ab30d92c494fbf2192264fe2bfac3338573437585cc"
     },
     "governance/onde-mora-o-conhecimento.md": {
       "area": "governance",
@@ -99,14 +100,14 @@
     "governance/release.md": {
       "area": "governance",
       "item": "release",
-      "sha256": "d63b9eff3f2b8936889849822a43f2ea7f2a7344a4290d00b9edb354f8406a63",
-      "origem": "d63b9eff3f2b8936889849822a43f2ea7f2a7344a4290d00b9edb354f8406a63"
+      "sha256": "047529e2cc08dfcd100dd9595f6d3334578aad1b082254156d862f49748caa10",
+      "origem": "047529e2cc08dfcd100dd9595f6d3334578aad1b082254156d862f49748caa10"
     },
     "governance/segredos-e-identidade.md": {
       "area": "governance",
       "item": "segredos-e-identidade",
-      "sha256": "5955838818d0ca1945beab31f6a7ed71bb953c564372521fd0d5dc5a42e789ba",
-      "origem": "5955838818d0ca1945beab31f6a7ed71bb953c564372521fd0d5dc5a42e789ba"
+      "sha256": "9948bfecf28af857cc8cc367226f09319a73934fa5528b3f5c5d5d40739d1439",
+      "origem": "9948bfecf28af857cc8cc367226f09319a73934fa5528b3f5c5d5d40739d1439"
     },
     "governance/source-of-truth.md": {
       "area": "governance",
@@ -123,56 +124,56 @@
     "guards/block-destructive-commands.sh": {
       "area": "guards",
       "item": "block-destructive-commands",
-      "sha256": "98330067a7f70a1bf71865a06d2241b6527bb75b31e804e34bf8ce2cd70fe821",
-      "origem": "98330067a7f70a1bf71865a06d2241b6527bb75b31e804e34bf8ce2cd70fe821"
+      "sha256": "e3c594c8d0e901ee20c14c44118cd29bbfff6459972f0f883a1693b6d326e7a9",
+      "origem": "e3c594c8d0e901ee20c14c44118cd29bbfff6459972f0f883a1693b6d326e7a9"
     },
     "guards/block-host-commit.sh": {
       "area": "guards",
       "item": "block-host-commit",
-      "sha256": "9c4ab2d09d9b9c1360010bda24346a48e9fe2bf95e3d4dd4f9ff443892e62dc6",
-      "origem": "9c4ab2d09d9b9c1360010bda24346a48e9fe2bf95e3d4dd4f9ff443892e62dc6"
+      "sha256": "366e3717e0340b73a91d0acdfd0cc14f42d5a196cfd4a1b9386dbcf952689a40",
+      "origem": "366e3717e0340b73a91d0acdfd0cc14f42d5a196cfd4a1b9386dbcf952689a40"
     },
     "guards/block-secret-dump.sh": {
       "area": "guards",
       "item": "block-secret-dump",
-      "sha256": "f205da41be5fe335e120ac04be4f6bd77e6a2d1290cba4b49277e48387b2cea8",
-      "origem": "f205da41be5fe335e120ac04be4f6bd77e6a2d1290cba4b49277e48387b2cea8"
+      "sha256": "9e84b68ed64f4deca44ae22c8e9645cd94e1f6fc35774743366944886c65d929",
+      "origem": "9e84b68ed64f4deca44ae22c8e9645cd94e1f6fc35774743366944886c65d929"
     },
     "guards/lib-json.sh": {
       "area": "guards",
       "item": "lib-json",
-      "sha256": "f713c83446bcefce41e8cd6f55a6b5db289f1491aeece31a5f364337e3e7290a",
-      "origem": "f713c83446bcefce41e8cd6f55a6b5db289f1491aeece31a5f364337e3e7290a"
+      "sha256": "ad6bfa6c91416b951d0de2307b1417c0bda06cf329b76b0f5e0e4e31c9b80c97",
+      "origem": "ad6bfa6c91416b951d0de2307b1417c0bda06cf329b76b0f5e0e4e31c9b80c97"
     },
     "guards/precompact-persist-state.sh": {
       "area": "guards",
       "item": "precompact-persist-state",
-      "sha256": "7b4cb45f0df648dc6fdd24ee8cf665af17991ff58ce52fab6a3b0d5edf0b68b2",
-      "origem": "7b4cb45f0df648dc6fdd24ee8cf665af17991ff58ce52fab6a3b0d5edf0b68b2"
+      "sha256": "94c7bb3537fb7d3392dec3f7e785d46dc2ad2ad403b415e82030041e3b5fe696",
+      "origem": "94c7bb3537fb7d3392dec3f7e785d46dc2ad2ad403b415e82030041e3b5fe696"
     },
     "guards/sessionstart-context-digest.sh": {
       "area": "guards",
       "item": "sessionstart-context-digest",
-      "sha256": "a5e47d15822eae22250d2591432dc27574aa25e32f51d2eba73b88a1d8632644",
-      "origem": "a5e47d15822eae22250d2591432dc27574aa25e32f51d2eba73b88a1d8632644"
+      "sha256": "33f22d75a511e332e86660571b233db7ce86ad54cd6d2152dabef6c4e184c968",
+      "origem": "33f22d75a511e332e86660571b233db7ce86ad54cd6d2152dabef6c4e184c968"
     },
     "guards/stop-unfinished-work.sh": {
       "area": "guards",
       "item": "stop-unfinished-work",
-      "sha256": "28da1e13abf93b4b291b6b0011ef729c1f2ee131fa1addcf2da7900512a3f62d",
-      "origem": "28da1e13abf93b4b291b6b0011ef729c1f2ee131fa1addcf2da7900512a3f62d"
+      "sha256": "1abb07f7841a4e8c07fc01c57b1fc4e821723d4731ad5790b3ff5f8fefdd8e6d",
+      "origem": "1abb07f7841a4e8c07fc01c57b1fc4e821723d4731ad5790b3ff5f8fefdd8e6d"
     },
     "guards/test-block-destructive-commands.sh": {
       "area": "guards",
       "item": "test-block-destructive-commands",
-      "sha256": "6bc71246981c37f0c4c02c111b9730d3d71737a0616dd0c7db22b024ffee69e3",
-      "origem": "6bc71246981c37f0c4c02c111b9730d3d71737a0616dd0c7db22b024ffee69e3"
+      "sha256": "70cd4ea6acffe225ff20665c38bb4495bf1c3c39070f7a6351982315f69bfac1",
+      "origem": "70cd4ea6acffe225ff20665c38bb4495bf1c3c39070f7a6351982315f69bfac1"
     },
     "guards/test-block-secret-dump.sh": {
       "area": "guards",
       "item": "test-block-secret-dump",
-      "sha256": "84797cb66a6b8a5ec57eb522c83288ccea64f31ae5f9e64d54dca9598f3dd274",
-      "origem": "84797cb66a6b8a5ec57eb522c83288ccea64f31ae5f9e64d54dca9598f3dd274"
+      "sha256": "fb7c3497e1bd5f5bb1076a8a4ae664a6cdc81260b30bde9d03ea0518583bf9cb",
+      "origem": "fb7c3497e1bd5f5bb1076a8a4ae664a6cdc81260b30bde9d03ea0518583bf9cb"
     },
     "guards/test-precompact-persist-state.sh": {
       "area": "guards",
@@ -189,14 +190,14 @@
     "rules/principles.md": {
       "area": "rules",
       "item": "principles",
-      "sha256": "19095a81e6062db340746d8e3d80bf27f37d61218b3fa167e6ade3e71678599e",
-      "origem": "19095a81e6062db340746d8e3d80bf27f37d61218b3fa167e6ade3e71678599e"
+      "sha256": "8e3fbdf5af8320eae83f54dc84d4c1b449a8a257eb755230e186b051fc46d964",
+      "origem": "8e3fbdf5af8320eae83f54dc84d4c1b449a8a257eb755230e186b051fc46d964"
     },
     "skills/agent-coordination": {
       "area": "skills",
       "item": "agent-coordination",
-      "sha256": "sha256-43fd31cf76b6d2042e54bfec2024faee194b348d2de87f238a04b581d5f46586",
-      "origem": "sha256-43fd31cf76b6d2042e54bfec2024faee194b348d2de87f238a04b581d5f46586"
+      "sha256": "sha256-698851401d3bcc8e828dbdf4bd26382d3f461733ab19430b55e02d587a07204d",
+      "origem": "sha256-698851401d3bcc8e828dbdf4bd26382d3f461733ab19430b55e02d587a07204d"
     },
     "skills/daneel": {
       "area": "skills",
@@ -207,8 +208,8 @@
     "skills/root-cause-debugging": {
       "area": "skills",
       "item": "root-cause-debugging",
-      "sha256": "sha256-1e9b9b2b804437c6cefa79c1305633d3bf2dd02af54169a68ac8684038bd5299",
-      "origem": "sha256-1e9b9b2b804437c6cefa79c1305633d3bf2dd02af54169a68ac8684038bd5299"
+      "sha256": "sha256-4fc79b6b30950a5a76ea86598b7a282f3bb35d3aa82c627f9c35317fdc780d8a",
+      "origem": "sha256-4fc79b6b30950a5a76ea86598b7a282f3bb35d3aa82c627f9c35317fdc780d8a"
     },
     "skills/senior-research": {
       "area": "skills",

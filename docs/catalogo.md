@@ -10,14 +10,14 @@ Fixe pela versão cheia e, de preferência, por digest (`base@sha256:…`). Usu�
 
 | Ferramenta | Versão | Para que serve |
 | --- | --- | --- |
-| `tars` | `ghcr.io/huldlabs/tars:0.0.1-dev.30` @ `sha256:f85a8e5a1c79…` | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest |
+| `tars` | `ghcr.io/huldlabs/tars:0.0.1-dev.32` @ `sha256:8fcbbb638e75…` | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest |
 | `debian` | `debian:trixie-slim` @ `sha256:a29215f6a35e…` | sistema base (trixie-slim, por digest) |
 | `git` | `1:2.47.3-0+deb13u1` | controle de versao (apt, versao exata) |
 | `python3` | `3.13.5-1` | interpretador do SISTEMA (scripts de feature e `op`); runtime de projeto e' a feature python-uv |
 | `sudo` | `1.9.16p2-3+deb13u5` | NOPASSWD restrito a groupadd/usermod/chown (gid do socket Docker em runtime) |
 | `rg` | `14.1.1-1+b4` | ripgrep, busca de texto que todo agente usa (apt da trixie, versao exata) |
-| `sops` | `3.9.4` | decifra o cache local de segredo com a chave age |
-| `age` | `1.2.0` | cripto do cache de segredo (age e age-keygen) |
+| `sops` | `3.13.3` | decifra o cache local de segredo com a chave age |
+| `age` | `1.3.2` | cripto do cache de segredo (age e age-keygen) |
 | `gitleaks` | `8.30.1` | varredura de segredo, mesma versao do pre-commit dos projetos |
 | `op` | `latest` | 1Password CLI (repo apt proprio); a versao e' a ultima do repo, por excecao deliberada |
 | `docker` | `5:29.8.1-1~debian.13~trixie` | Docker CLI sem daemon; age no daemon do host pelo socket montado |

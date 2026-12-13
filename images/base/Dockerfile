@@ -24,7 +24,7 @@
 # credencial no build da imagem (o pull do GHCR e' do runner, por docker login). O binario e'
 # glibc (bookworm) e roda na trixie (glibc mais nova).
 # catalogo: tars | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest
-ARG TARS_IMAGE=ghcr.io/huldlabs/tars:0.0.1-dev.30@sha256:f85a8e5a1c79278dd0d278c47743cf0e97998adb56d09f0b0dc392ba0949dc7d
+ARG TARS_IMAGE=ghcr.io/huldlabs/tars:0.0.1-dev.32@sha256:8fcbbb638e75af09536fe047fed5ccf269c73e86f13093ad6a267080cfb3669e
 FROM ${TARS_IMAGE} AS tars
 
 # catalogo: debian | sistema base (trixie-slim, por digest)

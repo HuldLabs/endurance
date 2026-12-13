@@ -2,7 +2,7 @@
 
 ## Pedido do Kerr (13/12/2026): sops 3.13.3 e age 1.3.2 na base
 
-- [ ] **Subir `SOPS_VERSION` 3.9.4 → 3.13.3 e `AGE_VERSION` 1.2.0 → 1.3.2** (ramo `contrib/kerr/sops-age-pq`). Motivo: o
+- [x] **Subir `SOPS_VERSION` 3.9.4 → 3.13.3 e `AGE_VERSION` 1.2.0 → 1.3.2** (ramo `contrib/kerr/sops-age-pq`). Motivo: o
   sops 3.9.4 **não decifra** arquivo com destinatário age pós-quântico (`age1pq1…`, `age-keygen -pq`, só no age 1.3);
   o 3.13.3 cifra e decifra (medido no host e no segtools-dev). Prova de compatibilidade: o cache do Kerr decifrado
   pelo 3.9.4 e pelo 3.13.3 dá o mesmo conteúdo (6 chaves, mesmo hash), e `tars secrets check` passa com o 3.13.3.
