@@ -168,3 +168,9 @@
 ## Em aberto (decisão do dono)
 
 - **Egress do seo-brain (F14):** proxy próprio, Zyte ou nada.
+
+## Versões 13/12 (dono: versão mais alta; fora do foco SELD/Bulq no momento)
+
+- [ ] **dev.9:** age 1.3.2 → 1.4.0 na base (`images/base/Dockerfile`, `AGE_VERSION`) e o resto no topo. Não bloqueia
+  ninguém hoje: o sops 3.13.3 da dev.8 já lê destinatários `age1pq1…`. O Node dos consumidores é opção de cada um
+  na feature `node-bun` (`nodeVersion`), não da base.
