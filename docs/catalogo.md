@@ -10,14 +10,14 @@ Fixe pela versão cheia e, de preferência, por digest (`base@sha256:…`). Usu�
 
 | Ferramenta | Versão | Para que serve |
 | --- | --- | --- |
-| `tars` | `ghcr.io/huldlabs/tars:0.0.1-dev.30` @ `sha256:f85a8e5a1c79…` | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest |
+| `tars` | `ghcr.io/huldlabs/tars:0.0.1-dev.32` @ `sha256:8fcbbb638e75…` | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest |
 | `debian` | `debian:trixie-slim` @ `sha256:a29215f6a35e…` | sistema base (trixie-slim, por digest) |
 | `git` | `1:2.47.3-0+deb13u1` | controle de versao (apt, versao exata) |
 | `python3` | `3.13.5-1` | interpretador do SISTEMA (scripts de feature e `op`); runtime de projeto e' a feature python-uv |
 | `sudo` | `1.9.16p2-3+deb13u5` | NOPASSWD restrito a groupadd/usermod/chown (gid do socket Docker em runtime) |
 | `rg` | `14.1.1-1+b4` | ripgrep, busca de texto que todo agente usa (apt da trixie, versao exata) |
-| `sops` | `3.9.4` | decifra o cache local de segredo com a chave age |
-| `age` | `1.2.0` | cripto do cache de segredo (age e age-keygen) |
+| `sops` | `3.13.3` | decifra o cache local de segredo com a chave age |
+| `age` | `1.3.2` | cripto do cache de segredo (age e age-keygen) |
 | `gitleaks` | `8.30.1` | varredura de segredo, mesma versao do pre-commit dos projetos |
 | `op` | `latest` | 1Password CLI (repo apt proprio); a versao e' a ultima do repo, por excecao deliberada |
 | `docker` | `5:29.8.1-1~debian.13~trixie` | Docker CLI sem daemon; age no daemon do host pelo socket montado |
@@ -51,7 +51,7 @@ O projeto liga no `devcontainer.json`; as versões das ferramentas são as optio
 | [`postgres-client`](#postgres-client) | 1.0.0 | `ghcr.io/huldlabs/endurance/postgres-client:1` | PostgreSQL client |
 | [`pulumi`](#pulumi) | 1.0.0 | `ghcr.io/huldlabs/endurance/pulumi:1` | Pulumi CLI |
 | [`pwsh`](#pwsh) | 1.0.0 | `ghcr.io/huldlabs/endurance/pwsh:1` | PowerShell |
-| [`python-uv`](#python-uv) | 1.3.0 | `ghcr.io/huldlabs/endurance/python-uv:1` | Python + uv |
+| [`python-uv`](#python-uv) | 1.3.1 | `ghcr.io/huldlabs/endurance/python-uv:1` | Python + uv |
 | [`redis-client`](#redis-client) | 1.0.0 | `ghcr.io/huldlabs/endurance/redis-client:1` | Redis/Valkey client |
 | [`restic-rclone`](#restic-rclone) | 1.0.0 | `ghcr.io/huldlabs/endurance/restic-rclone:1` | restic + rclone |
 | [`rust`](#rust) | 1.0.1 | `ghcr.io/huldlabs/endurance/rust:1` | Rust |
@@ -296,7 +296,7 @@ Sem options.
 
 ### python-uv
 
-**Python + uv** — versão 1.3.0. Python (versao por option) e o uv, com venv em /workspace/.venv e uv sync idempotente quando ha uv.lock.
+**Python + uv** — versão 1.3.1. Python (versao por option) e o uv, com venv em /workspace/.venv e uv sync idempotente quando ha uv.lock.
 
 ```jsonc
 "features": { "ghcr.io/huldlabs/endurance/python-uv:1": {} }
@@ -311,6 +311,11 @@ Sem options.
 - **Instalar depois de (`installsAfter`):** `ghcr.io/devcontainers/features/common-utils`
 - **containerEnv:** `UV_PROJECT_ENVIRONMENT=/workspace/.venv`
 - **Fonte:** [`src/python-uv/`](../src/python-uv)
+- **postStartCommand:**
+
+  ```sh
+  endurance-venv-check
+  ```
 
 ### redis-client
 

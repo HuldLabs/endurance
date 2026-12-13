@@ -1,5 +1,14 @@
 # BACKLOG — Endurance
 
+## Pedido do Kerr (13/12/2026): sops 3.13.3 e age 1.3.2 na base
+
+- [x] **Subir `SOPS_VERSION` 3.9.4 → 3.13.3 e `AGE_VERSION` 1.2.0 → 1.3.2** (ramo `contrib/kerr/sops-age-pq`). Motivo: o
+  sops 3.9.4 **não decifra** arquivo com destinatário age pós-quântico (`age1pq1…`, `age-keygen -pq`, só no age 1.3);
+  o 3.13.3 cifra e decifra (medido no host e no segtools-dev). Prova de compatibilidade: o cache do Kerr decifrado
+  pelo 3.9.4 e pelo 3.13.3 dá o mesmo conteúdo (6 chaves, mesmo hash), e `tars secrets check` passa com o 3.13.3.
+  O segtools-dev já roda as duas versões novas desde 13/12 (binários antigos em `*.bak`). Pesquisa e medição:
+  `huldlabs/estudos/2026-12-13-pos-quantico/`. Aprovado pelo dono em 13/12 ("sim autorizo os 3").
+
 ## Decisões em vigor
 
 | # | decisão | fonte |
@@ -40,6 +49,10 @@
 | E12 | Leitura do GHCR sem login à mão | Kerr, seo-brain, homelab | feito: base e features já são públicas (conferido 02/11, pull anônimo 200) |
 | E9 | Segurança multiusuário (D10) | Kerr, homelab | antes de máquina compartilhada/runner |
 | E10 | Base multi-arquitetura (hoje só amd64) | Kerr, homelab | — |
+| M1 | **`postgres-client` privado no GHCR**, contra o E12 e o README ("públicas"): token anônimo dá 401 para `huldlabs/endurance/postgres-client` e 200 para `python-uv` (medido 20/11, duas vezes). Consumidor sem login não sobe o devcontainer com a feature | maromba (bug) | ajuste de visibilidade do pacote na org; o E12 volta a valer só depois |
+| M2 | **Sem processo de contribuição de consumidor:** não há `CONTRIBUTING.md` nem template de PR (o Tomo tem os dois; o Tars também não). Consumidores abrem PR sem saber formato, escopo e CHANGELOG esperados | maromba | portar o do Tomo (`CONTRIBUTING.md`, `.github/pull_request_template.md`, branch `contrib/<consumidor>/<slug>`) |
+| M3 | **Três cópias da lógica do `docker.sock`** nos consumidores: homelab (`runArgs --group-add 977`, quebra quando o gid muda), farmega (`configure_docker_socket_access`), segtools (`post-create.sh`). A #49 leva a lógica para o `endurance-init` | maromba | depois da #49: avisar os três para apagar a cópia |
+| M4 | **Bind de compose rodado de dentro do devcontainer sem receita:** o Docker é o do host (`docker.sock`), então caminho relativo vira `/workspace/...` NO HOST, criado vazio e como root (medido 2x em 20/11: init do Postgres não rodou, `mkdir` deu permission denied). O Kerr resolve com `SB_HOST_ROOT=${localWorkspaceFolder}` no `containerEnv`; o `docs/adocao.md` não diz nada | maromba | documentar no `adocao.md` (ou um `containerEnv` padrão `HOST_ROOT` na receita) |
 | H1 | ssh-agent com a chave do bot vinda do cache do `tars secrets` | homelab | é do Tars: levar ao coord do Tars |
 | E2 | `git-cliff` | seo-brain | prioridade baixa |
 | E11 | CI de volta, base construída uma vez | — | CI proibido pelo dono |

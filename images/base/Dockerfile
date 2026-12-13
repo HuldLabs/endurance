@@ -24,7 +24,7 @@
 # credencial no build da imagem (o pull do GHCR e' do runner, por docker login). O binario e'
 # glibc (bookworm) e roda na trixie (glibc mais nova).
 # catalogo: tars | CLI do metodo (segredos, identidade, sync, release-notes); binario copiado da imagem do Tars por digest
-ARG TARS_IMAGE=ghcr.io/huldlabs/tars:0.0.1-dev.30@sha256:f85a8e5a1c79278dd0d278c47743cf0e97998adb56d09f0b0dc392ba0949dc7d
+ARG TARS_IMAGE=ghcr.io/huldlabs/tars:0.0.1-dev.32@sha256:8fcbbb638e75af09536fe047fed5ccf269c73e86f13093ad6a267080cfb3669e
 FROM ${TARS_IMAGE} AS tars
 
 # catalogo: debian | sistema base (trixie-slim, por digest)
@@ -40,9 +40,9 @@ ARG SUDO_VERSION=1.9.16p2-3+deb13u5
 # catalogo: rg | ripgrep, busca de texto que todo agente usa (apt da trixie, versao exata)
 ARG RIPGREP_VERSION=14.1.1-1+b4
 # catalogo: sops | decifra o cache local de segredo com a chave age
-ARG SOPS_VERSION=3.9.4
+ARG SOPS_VERSION=3.13.3
 # catalogo: age | cripto do cache de segredo (age e age-keygen)
-ARG AGE_VERSION=1.2.0
+ARG AGE_VERSION=1.3.2
 # catalogo: gitleaks | varredura de segredo, mesma versao do pre-commit dos projetos
 ARG GITLEAKS_VERSION=8.30.1
 # `op` em `latest` e' EXCECAO DELIBERADA: o repositorio apt da 1Password so' guarda a
